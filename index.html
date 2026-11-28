@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<title>DRONE LAB｜はじめてのドローン操縦</title>
+<link rel="stylesheet" href="styles.css">
+<script src="flight.js" defer></script>
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><i></i></span>DRONE<span>LAB</span></a>
+    <nav aria-label="メインナビゲーション">
+      <a class="active" href="#simulator">フライト練習</a><a href="#controls">基本操作</a><a href="#rules">飛行ルール</a>
+    </nav>
+    <a class="header-link" href="https://www.mlit.go.jp/koku/koku_tk10_000003.html">国土交通省の情報 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <p class="eyebrow"><span></span> DRONE FLIGHT ACADEMY</p>
+      <h1 id="hero-title">空への一歩を、<em>ここから。</em></h1>
+      <p class="intro">ドローンを飛ばす前に、基本操作と飛行ルールを学ぼう。まずはシミュレーターで、離陸から着陸まで練習できます。</p>
+      <div class="hero-actions">
+        <a class="primary" href="#simulator">フライトを練習する <span aria-hidden="true">↓</span></a>
+        <a class="secondary" href="#rules">飛行ルールを見る <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <span class="radar"></span>
+      <span class="radar-target"></span>
+      <span class="hero-drone">
+        <i class="drone-arm"></i><i class="drone-arm"></i>
+        <i class="drone-rotor"></i><i class="drone-rotor"></i><i class="drone-rotor"></i><i class="drone-rotor"></i>
+        <i class="drone-body"></i>
+      </span>
+    </div>
+  </section>
+  <section id="simulator" class="simulator" aria-labelledby="sim-title">
+    <div class="sim-header">
+      <div class="sim-label"><span class="sim-icon brand-icon" aria-hidden="true"><i></i></span><div><h2 id="sim-title">フライトシミュレーター</h2><p>FLIGHT SIMULATOR</p></div></div>
+      <span class="mode"><i></i> モード2</span>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="flight-view" aria-label="山あいの草地にあるドローン練習場と着陸パッド"></canvas>
+      <div class="telemetry">
+        <div><span>対地高度</span><strong id="altitude">0.0 <small>m</small></strong></div>
+        <div><span>速度</span><strong id="speed">0.0 <small>m/s</small></strong></div>
+        <div><span>機首方位</span><strong id="heading">000<small>°</small></strong></div>
+      </div>
+      <span class="flight-status" id="status" role="status"><i></i><span>離陸待機</span></span>
+      <div class="stage-controls" aria-label="タッチ操作">
+        <div class="keypad">
+          <button type="button" data-key="w" aria-label="上昇">上昇</button><button type="button" data-key="s" aria-label="下降">下降</button>
+          <button type="button" data-key="a" aria-label="左旋回">↶</button><button type="button" data-key="d" aria-label="右旋回">↷</button>
+        </div>
+        <div class="keypad">
+          <button type="button" data-key="ArrowUp" aria-label="前進">↑</button><button type="button" data-key="ArrowDown" aria-label="後退">↓</button>
+          <button type="button" data-key="ArrowLeft" aria-label="左移動">←</button><button type="button" data-key="ArrowRight" aria-label="右移動">→</button>
+        </div>
+      </div>
+      <div class="stage-caption"><span id="pad-direction" aria-hidden="true">↑</span> パッドまで <strong id="pad-distance">0 m</strong></div>
+      <button type="button" id="reset" class="reset" title="初期位置に戻す" aria-label="初期位置に戻す">↻</button>
+    </div>
+    <div class="sim-footer">
+      <p><span class="info-icon" aria-hidden="true">i</span><span id="hint">離陸ボタンを押して、ホバリング（空中で静止）から始めましょう。</span></p>
+      <button id="takeoff" class="primary" type="button"><span aria-hidden="true">↑</span> 離陸する</button>
+    </div>
+  </section>
+  <section id="controls" aria-labelledby="controls-title">
+    <div class="section-title"><p class="eyebrow"><span></span> BASIC CONTROLS</p><h2 id="controls-title">基本の操縦操作</h2><p>キーや画面のボタンを押すと徐々に加速します。離すと、機体は少し進んでから減速して止まります。</p></div>
+    <div class="control-grid">
+      <article class="card control-card">
+        <div><span class="tag">左スティック</span><h3>上昇・下降と旋回</h3><p>高さと機首の向きを変えます。旋回すると、その場で機体の向きが変わります。</p></div>
+        <div class="keypad" aria-label="左スティックの操作">
+          <button data-key="w" aria-label="W 上昇"><b>W</b>上昇</button><button data-key="a" aria-label="A 左旋回"><b>A</b>左旋回</button><button data-key="s" aria-label="S 下降"><b>S</b>下降</button><button data-key="d" aria-label="D 右旋回"><b>D</b>右旋回</button>
+        </div>
+      </article>
+      <article class="card control-card">
+        <div><span class="tag">右スティック</span><h3>前後左右への移動</h3><p>機体の前後左右に移動します。機首を回すと、前進する方向も変わります。</p></div>
+        <div class="keypad" aria-label="右スティックの操作">
+          <button data-key="ArrowUp" aria-label="上矢印 前進"><b>↑</b>前進</button><button data-key="ArrowLeft" aria-label="左矢印 左移動"><b>←</b>左移動</button><button data-key="ArrowDown" aria-label="下矢印 後退"><b>↓</b>後退</button><button data-key="ArrowRight" aria-label="右矢印 右移動"><b>→</b>右移動</button>
+        </div>
+      </article>
+    </div>
+    <details class="card lesson"><summary>はじめての練習手順</summary><ol><li>離陸したら操作を止め、機体の向きと位置を確認します。</li><li>前進・後退のキーを短く押して、元の位置に戻ります。次に左右の移動も試します。</li><li>その場で旋回し、機首の向きと前進する方向の関係を確認します。</li><li>着陸パッドの上に戻り、「着陸する」を押します。</li></ol><p>実機では機種ごとに操作設定や離着陸の手順が異なるため、取扱説明書を確認してください。</p></details>
+  </section>
+  <section id="rules" aria-labelledby="rules-title">
+    <div class="section-title"><p class="eyebrow"><span></span> FLIGHT RULES</p><h2 id="rules-title">飛ばす前に知っておくルール</h2><p>日本でドローンを屋外で飛ばすときの基本です。</p></div>
+    <div class="rule-grid">
+      <article class="card"><span class="rule-icon registration" aria-hidden="true"><i></i></span><h3>機体を登録する</h3><p>機体本体とバッテリーの合計が100g以上なら、事前に機体登録を行い、登録記号を表示します。原則としてリモートIDも必要です。100g未満でも空港周辺や高高度では規制が適用される場合があります。</p><a href="https://www.dips-reg.mlit.go.jp/contents/drs/question.html">機体登録のよくある質問 ↗</a></article>
+      <article class="card"><span class="rule-icon location" aria-hidden="true"><i></i></span><h3>飛行場所を調べる</h3><p>空港等の周辺、地上・水上から150m以上、人口集中地区（DID）、緊急用務空域は、原則として飛行が制限されます。飛行直前に緊急用務空域の指定を確認し、小型無人機等飛行禁止法、自治体の条例、施設管理者のルールも調べましょう。</p><a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html">飛行ルール・緊急用務空域の公示 ↗</a></article>
+      <article class="card"><span class="rule-icon flight" aria-hidden="true"><i></i></span><h3>飛行方法と手続きを確認</h3><p>基本は日中に、機体を直接目で見ながら飛ばし、第三者やその物件から30m以上離します。夜間、目視外、30m未満、催し場所の上空、危険物の輸送、物件の投下などの特定飛行には、原則として許可・承認が必要です。</p><a href="https://www.mlit.go.jp/koku/koku_fr10_000042.html">許可・承認の要否と例外 ↗</a></article>
+    </div>
+    <div class="card checklist">
+      <div class="check-title"><h3>飛行前チェックリスト</h3><span id="progress" aria-live="polite">0 / 5</span></div>
+      <label><input type="checkbox"> 空域の最新情報、現地のルール、必要な手続きを確認した</label>
+      <label><input type="checkbox"> 飛行経路と離着陸地点に、人や障害物がないことを確認した</label>
+      <label><input type="checkbox"> 天候・風、機体・プロペラの状態、バッテリー残量を確認した</label>
+      <label><input type="checkbox"> 飲酒や薬物の影響がなく、周囲に迷惑を及ぼさず、他の航空機との衝突を防げる</label>
+      <label><input type="checkbox"> 特定飛行の場合は飛行計画を事前に通報し、飛行日誌を用意した</label>
+      <div class="check-links"><a href="https://www.mlit.go.jp/koku/koku_fr10_000041.html">飛行禁止空域と飛行の方法 ↗</a><a href="https://www.mlit.go.jp/koku/operation.html">飛行計画と飛行日誌 ↗</a><a href="https://www.ossportal.dips.mlit.go.jp/portal/top/">DIPS 2.0 ↗</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="shell footer-inner"><a class="brand" href="#top">DRONE<span>LAB</span></a><a href="#top">ページ上部へ ↑</a></div></footer>
+</body>
+</html>
