@@ -635,7 +635,7 @@ function frame(now) {
 
 const checks = [...document.querySelectorAll(".checklist input")];
 function updateChecklist() {
-  document.querySelector("#progress").textContent = `${checks.filter(check => check.checked).length} / ${checks.length}`;
+  document.querySelector("#progress").textContent = `確認済み ${checks.filter(check => check.checked).length} / ${checks.length}`;
 }
 for (const check of checks) check.addEventListener("change", updateChecklist);
 window.addEventListener("pageshow", updateChecklist);

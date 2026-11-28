@@ -13,7 +13,7 @@
   <div class="shell header-inner">
     <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><i></i></span>DRONE<span>LAB</span></a>
     <nav aria-label="メインナビゲーション">
-      <a class="active" href="#simulator">フライト練習</a><a href="#controls">基本操作</a><a href="#rules">飛行ルール</a>
+      <a class="active" href="#simulator">フライト練習</a><a href="#controls">基本操作</a><a href="#footage">空撮映像</a><a href="#rules">飛行ルール</a>
     </nav>
     <a class="header-link" href="https://www.mlit.go.jp/koku/koku_tk10_000003.html">国土交通省の情報 <span aria-hidden="true">↗</span></a>
   </div>
@@ -27,6 +27,7 @@
       <p class="intro">ドローンを飛ばす前に、基本操作と飛行ルールを学ぼう。まずはシミュレーターで、離陸から着陸まで練習できます。</p>
       <div class="hero-actions">
         <a class="primary" href="#simulator">フライトを練習する <span aria-hidden="true">↓</span></a>
+        <a class="secondary hero-video-link" href="#footage"><span aria-hidden="true">▶</span> 空撮映像を見る</a>
         <a class="secondary" href="#rules">飛行ルールを見る <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -63,7 +64,7 @@
     </div>
   </section>
   <section id="controls" aria-labelledby="controls-title">
-    <div class="section-title"><h2 id="controls-title">基本の操縦操作</h2><p>キーや画面のボタンを押すと徐々に加速します。離すと、機体は少し進んでから減速して止まります。</p></div>
+    <div class="section-title"><h2 id="controls-title">基本の操縦操作</h2><p>モード2では、左スティックで高度と向き、右スティックで前後左右の移動を操作します。</p></div>
     <div class="control-grid">
       <article class="card control-card">
         <div><span class="tag">左スティック</span><h3>上昇・下降と旋回</h3><p>高さと機首の向きを変えます。旋回すると、その場で機体の向きが変わります。</p></div>
@@ -78,24 +79,106 @@
         </div>
       </article>
     </div>
-    <details class="card lesson"><summary>はじめての練習手順</summary><ol><li>離陸したら操作を止め、機体の向きと位置を確認します。</li><li>前進・後退のキーを短く押して、元の位置に戻ります。次に左右の移動も試します。</li><li>その場で旋回し、機首の向きと前進する方向の関係を確認します。</li><li>着陸パッドの上に戻り、「着陸する」を押します。</li></ol><p>実機では機種ごとに操作設定や離着陸の手順が異なるため、取扱説明書を確認してください。</p></details>
+    <section class="card lesson" aria-labelledby="lesson-title">
+      <h3 id="lesson-title">はじめての練習手順</h3>
+      <ol class="practice-steps">
+        <li><strong>離陸して空中で止まる</strong><p>「離陸する」を押し、高度表示が安定したら、着陸パッドと機首の位置関係を確認します。</p></li>
+        <li><strong>短く動かして止める</strong><p>まず前進・後退、次に左右移動を試します。押している間に加速し、離してからも少し進むので、早めにキーを離します。</p></li>
+        <li><strong>向きを変えて戻る</strong><p>その場で旋回してから前進し、機首の向きに沿って進むことを確かめます。パッドまでの矢印と距離を目安に戻り、速度が落ち着いたら「着陸する」を押します。</p></li>
+      </ol>
+      <div class="lesson-footer">
+        <p>実機では、取扱説明書でスティックの設定と離着陸の手順を確認してください。</p>
+        <a href="#simulator">シミュレーターで試す ↑</a>
+      </div>
+    </section>
+  </section>
+  <section id="footage" class="footage" aria-labelledby="footage-title">
+    <div class="footage-copy">
+      <h2 id="footage-title">ドローン空撮映像</h2>
+      <a class="footage-link" href="https://youtu.be/nGjZMrMzI7Q">YouTubeで見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footage-player">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/nGjZMrMzI7Q?playsinline=1"
+        title="ドローンで撮影した空撮映像（YouTube）"
+        width="1280"
+        height="720"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
   </section>
   <section id="rules" aria-labelledby="rules-title">
-    <div class="section-title"><h2 id="rules-title">飛ばす前に知っておくルール</h2><p>日本でドローンを屋外で飛ばすときの基本です。</p></div>
+    <div class="section-title"><h2 id="rules-title">飛ばす前に知っておくルール</h2><p>日本で屋外を飛行するときは、機体・空域・飛ばし方の順に確認しましょう。</p></div>
     <div class="rule-grid">
-      <article class="card"><span class="rule-icon registration" aria-hidden="true"><i></i></span><h3>機体を登録する</h3><p>機体本体とバッテリーの合計が100g以上なら、事前に機体登録を行い、登録記号を表示します。原則としてリモートIDも必要です。100g未満でも空港周辺や高高度では規制が適用される場合があります。</p><a href="https://www.dips-reg.mlit.go.jp/contents/drs/question.html">機体登録のよくある質問 ↗</a></article>
-      <article class="card"><span class="rule-icon location" aria-hidden="true"><i></i></span><h3>飛行場所を調べる</h3><p>空港等の周辺、地上・水上から150m以上、人口集中地区（DID）、緊急用務空域は、原則として飛行が制限されます。飛行直前に緊急用務空域の指定を確認し、小型無人機等飛行禁止法、自治体の条例、施設管理者のルールも調べましょう。</p><a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html">飛行ルール・緊急用務空域の公示 ↗</a></article>
-      <article class="card"><span class="rule-icon flight" aria-hidden="true"><i></i></span><h3>飛行方法と手続きを確認</h3><p>基本は日中に、機体を直接目で見ながら飛ばし、第三者やその物件から30m以上離します。夜間、目視外、30m未満、催し場所の上空、危険物の輸送、物件の投下などの特定飛行には、原則として許可・承認が必要です。</p><a href="https://www.mlit.go.jp/koku/koku_fr10_000042.html">許可・承認の要否と例外 ↗</a></article>
+      <article class="card">
+        <span class="rule-icon registration" aria-hidden="true"><i></i></span>
+        <h3>機体を登録する</h3>
+        <ul class="rule-points">
+          <li>機体本体とバッテリーの合計が<strong>100g以上</strong>なら、事前に機体を登録し、登録記号を機体に表示します。</li>
+          <li>原則として、機体の識別情報を電波で送る<strong>リモートID</strong>も必要です。</li>
+        </ul>
+        <a href="https://www.dips-reg.mlit.go.jp/contents/drs/question.html">機体登録とリモートIDのよくある質問 ↗</a>
+      </article>
+      <article class="card">
+        <span class="rule-icon location" aria-hidden="true"><i></i></span>
+        <h3>飛行場所を調べる</h3>
+        <ul class="rule-points">
+          <li>空港等の周辺、地上・水上から<strong>150m以上</strong>、人口集中地区（DID）、緊急用務空域では飛行が制限されます。</li>
+          <li>空域に加えて、小型無人機等飛行禁止法、自治体の条例、施設管理者のルールを確認します。</li>
+        </ul>
+        <a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html">空域の調べ方と緊急用務空域の公示 ↗</a>
+      </article>
+      <article class="card">
+        <span class="rule-icon flight" aria-hidden="true"><i></i></span>
+        <h3>飛ばし方を確認する</h3>
+        <ul class="rule-points">
+          <li>基本は<strong>日中・目視内・30m以上</strong>。機体を直接見ながら、第三者やその物件と距離を取ります。</li>
+          <li>夜間、目視外、30m未満、催し場所の上空、危険物の輸送、物件の投下などは特定飛行にあたります。</li>
+        </ul>
+        <a href="https://www.mlit.go.jp/koku/koku_fr10_000042.html">許可・承認の要否と例外 ↗</a>
+      </article>
     </div>
-    <div class="card checklist">
-      <div class="check-title"><h3>飛行前チェックリスト</h3><span id="progress" aria-live="polite">0 / 5</span></div>
-      <label><input type="checkbox"> 空域の最新情報、現地のルール、必要な手続きを確認した</label>
-      <label><input type="checkbox"> 飛行経路と離着陸地点に、人や障害物がないことを確認した</label>
-      <label><input type="checkbox"> 天候・風、機体・プロペラの状態、バッテリー残量を確認した</label>
-      <label><input type="checkbox"> 飲酒や薬物の影響がなく、周囲に迷惑を及ぼさず、他の航空機との衝突を防げる</label>
-      <label><input type="checkbox"> 特定飛行の場合は飛行計画を事前に通報し、飛行日誌を用意した</label>
-      <div class="check-links"><a href="https://www.mlit.go.jp/koku/koku_fr10_000041.html">飛行禁止空域と飛行の方法 ↗</a><a href="https://www.mlit.go.jp/koku/operation.html">飛行計画と飛行日誌 ↗</a><a href="https://www.ossportal.dips.mlit.go.jp/portal/top/">DIPS 2.0 ↗</a></div>
-    </div>
+    <section class="card rule-questions" aria-labelledby="rule-questions-title">
+      <h3 id="rule-questions-title">飛行を計画するときのよくある疑問</h3>
+      <details>
+        <summary>100g未満の機体なら、公園で飛ばせる？</summary>
+        <p>100g未満の機体は航空法上の機体登録の対象外です。公園では、自治体の条例や公園管理者の利用ルールを確認します。空港等の周辺や一定の高度以上では、100g未満の機体にも航空法の規制がかかる場合があります。</p>
+        <a href="https://www.dips-reg.mlit.go.jp/contents/drs/question.html">登録対象と100g未満の機体について ↗</a>
+      </details>
+      <details>
+        <summary>画面で映像を見ながら飛ばすと、目視内になる？</summary>
+        <p>目視内では、操縦者が機体と周囲を直接見て監視します。映像だけで操縦する場合は目視外飛行です。残量確認などで一時的に画面を見ることは、目視内飛行の範囲に含まれます。</p>
+        <a href="https://www.mlit.go.jp/koku/permitapproval/">国土交通省の目視飛行に関する案内 ↗</a>
+      </details>
+      <details>
+        <summary>特定飛行にあたる場合、どんな手続きが必要？</summary>
+        <p>特定飛行では、原則として事前に許可・承認が必要です。一部の飛行は、機体認証や操縦者技能証明などの条件を満たすと申請が不要になる場合があります。特定飛行を行う場合は事前に飛行計画を通報し、飛行日誌を備えて飛行や点検の内容を記録します。</p>
+        <a href="https://www.mlit.go.jp/koku/koku_fr10_000042.html">許可・承認の申請と例外 ↗</a>
+        <a href="https://www.mlit.go.jp/koku/operation.html">飛行計画の通報と飛行日誌 ↗</a>
+      </details>
+    </section>
+    <section class="card checklist" aria-labelledby="checklist-title">
+      <div class="check-intro">
+        <h3 id="checklist-title">飛行前チェックリスト</h3>
+        <p>現地で離陸する直前にも、空域・天候・周囲の状況を確認しましょう。</p>
+        <div class="check-links">
+          <a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html">緊急用務空域の公示 ↗</a>
+          <a href="https://www.ossportal.dips.mlit.go.jp/portal/top/">ドローン情報基盤システム（DIPS 2.0） ↗</a>
+        </div>
+      </div>
+      <div class="check-items">
+        <p id="progress" role="status">確認済み 0 / 6</p>
+        <label><input type="checkbox"><span><strong>空域と現地ルール</strong><small>緊急用務空域の指定、条例、施設管理者のルールを確認した。</small></span></label>
+        <label><input type="checkbox"><span><strong>登録と手続き</strong><small>対象機体は登録・登録記号の表示・リモートIDを確認した。特定飛行なら必要な許可・承認を得て、飛行計画の通報と飛行日誌の準備を済ませた。</small></span></label>
+        <label><input type="checkbox"><span><strong>飛行経路と離着陸地点</strong><small>人や車、樹木や電線の位置を確認し、周囲に迷惑を及ぼさず、他の航空機との衝突を防げる経路を選んだ。</small></span></label>
+        <label><input type="checkbox"><span><strong>天候と風</strong><small>降雨や突風の予報を確認し、使用する機体の取扱説明書に示された条件で飛ばせる。</small></span></label>
+        <label><input type="checkbox"><span><strong>機体とバッテリー</strong><small>機体とプロペラに破損・緩みがなく、機体と送信機のバッテリー残量が十分ある。</small></span></label>
+        <label><input type="checkbox"><span><strong>操縦者の状態</strong><small>飲酒や薬物の影響がなく、周囲と機体の状態に注意を払える。</small></span></label>
+      </div>
+    </section>
   </section>
 </main>
 <footer><div class="shell footer-inner"><a class="brand" href="#top">DRONE<span>LAB</span></a><a href="#top">ページ上部へ ↑</a></div></footer>
